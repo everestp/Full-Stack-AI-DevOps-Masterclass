@@ -1,0 +1,17 @@
+
+
+services:
+  service-a:
+    build: ./service-a
+    ports:
+      - "3100:3000"
+    environment:
+      - TAX-SERVICE_URL=http://service-b:4000
+    depends_on:
+      - service-b
+    
+  service-b:
+    build: ./service-b
+    ports:
+      - "3200:4000"
+   
