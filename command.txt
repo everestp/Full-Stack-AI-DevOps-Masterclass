@@ -1,0 +1,6 @@
+❯ docker  run -d --network tax-network  --name service-a -p 3100:3000 everestp/service-a
+❯ docker  run -d --network tax-network  --name service-b -p 3200:4000 everestp/service-b
+❯ docker network create tax-network
+
+❯ docker  build -t everestp/service-a ./service-a
+❯ docker  build -t everesp/service-b ./service-b
