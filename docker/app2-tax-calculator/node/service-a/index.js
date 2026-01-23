@@ -8,7 +8,7 @@ const TAX_SERVICE_URL = process.env.TAX_SERVICE_URL || "http://service-b:4000";
 
 // CORS (must come before routes)
 const allowedOrigins = [
-  process.env.FRONTEND_URL || "http://localhost:5173",
+  process.env.FRONTEND_URL || "http://localhost:5173"
 ];
 
 app.use(cors({
