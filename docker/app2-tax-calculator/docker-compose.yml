@@ -5,15 +5,21 @@ services:
     build: ./node/service-a
     ports:
       - "3100:3000"
+
     environment:
       - TAX-SERVICE_URL=http://service-b:4000
     depends_on:
       - service-b
+    networks:
+      - tex-networks
     
   service-b:
     build: ./node/service-b
+    
     ports:
       - "3200:4000"
+    networks:
+      - tex-networks
     
   frontend:
     build: ./tax-calculator-frontend
@@ -21,7 +27,13 @@ services:
       - "5173:80"
     depends_on:
       - service-a
-        
+    networks:
+      - tex-networks
+    
+networks:
+  tax-networks:
+   driver: bridge
+
      
   
   
