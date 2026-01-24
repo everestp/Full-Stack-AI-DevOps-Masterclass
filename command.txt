@@ -7,3 +7,66 @@
 
 
 ❯ docker system prune -a
+
+
+ Image & Build Commands
+
+docker build -t <image> <path>
+Builds a Docker image from a Dockerfile and tags it with a name.
+
+docker images
+Lists all Docker images available locally.
+
+🔹 Container Lifecycle Commands
+
+docker run -d --name <container> -p host:container <image>
+Starts a container in detached mode and maps ports to the host.
+
+docker ps
+Shows currently running containers.
+
+docker stop <container>
+Gracefully stops a running container.
+
+docker rm <container>
+Removes a stopped container.
+
+docker logs <container>
+Displays logs produced by a container (used for debugging).
+
+🔹 Docker Networking Commands
+
+docker network create <network-name>
+Creates a custom Docker bridge network for container communication.
+
+docker network ls
+Lists all Docker networks on the system.
+
+docker run --network <network-name> ...
+Runs a container attached to a specific Docker network.
+
+
+
+🔹 Docker Compose Commands
+
+docker compose up
+Starts all services defined in docker-compose.yml.
+
+docker compose up -d
+Starts services in detached (background) mode.
+
+docker compose up --build
+Rebuilds images before starting services.
+
+docker compose down
+Stops and removes all containers, networks, and volumes created by Compose.
+
+
+
+🔹 Cleanup & Maintenance Commands
+
+docker system prune -a
+
+
+
+Removes all unused containers, images, networks, and build cache.
